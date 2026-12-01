@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barakat Motos - Painel</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="body-painel">
+    <!-- Menu Lateral -->
+    <nav class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../../src/Logo.png" alt="Barakat Motos" />
+      </div>
+      <ul class="menu">
+        <li><a href="#" class="ativo">Painel de OS</a></li>
+        <li><a href="#">Estoque de Peças</a></li>
+        <li><a href="#">Clientes</a></li>
+        <li><a href="#" id="btnSair">Sair</a></li>
+      </ul>
+    </nav>
+
+    <!-- Área Principal -->
+    <main class="conteudo-principal">
+      <header class="cabecalho-painel">
+        <div>
+          <h1>Gestão de Oficina</h1>
+          <p>
+            Bem-vindo, <span id="nomeUsuario">Usuário</span> (<span
+              id="nivelUsuario"
+              >Nível</span
+            >)
+          </p>
+        </div>
+        <button class="btn-primario" id="btnNovaOS">+ Nova OS</button>
+      </header>
+
+      <!-- Tabela de OS Abertas -->
+      <section class="card-tabela">
+        <h2>Ordens de Serviço em Aberto</h2>
+        <div class="table-responsive">
+          <table id="tabelaOS">
+            <thead>
+              <tr>
+                <th>OS #</th>
+                <th>Placa</th>
+                <th>Modelo</th>
+                <th>Data Entrada</th>
+                <th>Total (R$)</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Os dados serão injetados aqui via JavaScript -->
+              <tr>
+                <td colspan="6" style="text-align: center; color: #888">
+                  Carregando serviços...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de Nova Ordem de Serviço -->
+    <div class="modal-overlay" id="modalNovaOS">
+      <div class="modal-conteudo">
+        <div class="modal-header">
+          <h2>Nova Ordem de Serviço</h2>
+          <button type="button" class="btn-fechar" id="btnFecharModal">
+            &times;
+          </button>
+        </div>
+
+        <form id="formNovaOS">
+          <div class="modal-body">
+            <!-- Dados da Moto -->
+            <div class="form-row">
+              <div class="form-col">
+                <label for="inputPlaca">Placa da Moto *</label>
+                <input
+                  type="text"
+                  id="inputPlaca"
+                  placeholder="Ex: ABC-1234"
+                  maxlength="8"
+                  style="text-transform: uppercase"
+                  required
+                />
+              </div>
+              <div class="form-col">
+                <label for="inputModelo">Modelo *</label>
+                <input
+                  type="text"
+                  id="inputModelo"
+                  placeholder="Ex: Honda Bros 160"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Adição de Peças -->
+            <div class="secao-pecas">
+              <h3>Peças Utilizadas</h3>
+              <div class="linha-add-peca">
+                <div class="form-col" style="flex: 2">
+                  <label for="selectPeca">Peça do Estoque</label>
+                  <select id="selectPeca">
+                    <!-- Preenchido via JS -->
+                  </select>
+                </div>
+                <div class="form-col" style="flex: 0.7">
+                  <label for="inputQtdPeca">Qtd.</label>
+                  <input type="number" id="inputQtdPeca" value="1" min="1" />
+                </div>
+                <button
+                  type="button"
+                  class="btn-adicionar"
+                  id="btnAdicionarPeca"
+                >
+                  + Adicionar
+                </button>
+              </div>
+
+              <table class="lista-pecas-tabela">
+                <thead>
+                  <tr>
+                    <th>Peça</th>
+                    <th>Qtd</th>
+                    <th>Unit.</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="corpoPecasOS">
+                  <tr>
+                    <td colspan="5" style="text-align: center; color: #888">
+                      Nenhuma peça adicionada.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mão de Obra -->
+            <div class="form-row">
+              <div class="form-col">
+                <label for="inputMaoObra">Valor da Mão de Obra (R$)</label>
+                <input
+                  type="number"
+                  id="inputMaoObra"
+                  step="0.01"
+                  min="0"
+                  value="0.00"
+                  placeholder="0.00"
+                />
+              </div>
+              <div class="form-col">
+                <label for="inputObs">Observação / Serviço</label>
+                <input
+                  type="text"
+                  id="inputObs"
+                  placeholder="Ex: Revisão geral, esticar corrente"
+                />
+              </div>
+            </div>
+
+            <!-- Resumo do Total -->
+            <div class="resumo-total">
+              <span>Total da Ordem de Serviço:</span>
+              <div class="valor-total-destaque" id="displayTotalOS">
+                R$ 0,00
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secundario" id="btnCancelarModal">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primario">Salvar OS</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/painel.js"></script>
+  </body>
+</html>
+<!-- 261123 1142 Criando Ambiente de OS -->

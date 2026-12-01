@@ -1,0 +1,7 @@
+node_modules/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+backend/.clasp.json
+.env
+.DS_Store

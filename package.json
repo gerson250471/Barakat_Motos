@@ -1,0 +1,19 @@
+{
+  "name": "Sistema_Barakat_motos",
+  "version": "1.0.0",
+  "description": "Sistema controle de OS",
+  "main": "index.js",
+  "repository": "majb.online.barakat",
+  "author": "Gerson Bernardo da Silva",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  },
+  "volta": {
+    "node": "26.13.1",
+    "yarn": "4.19.0"
+  }
+}

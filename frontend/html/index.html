@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barakat Motos - Login</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="logo-container">
+        <img src="../../src/Logo.png" alt="Barakat Motos" />
+      </div>
+
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="usuario">Usuário</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder="Digite seu usuário"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Digite sua senha"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-login" id="btnEntrar">
+          Entrar no Sistema
+        </button>
+        <div id="mensagem-erro">Usuário ou senha incorretos.</div>
+      </form>
+
+      <div class="rodape-dev" id="ambiente-label">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+  </body>
+</html>
+<!-- 261125 1901 Login de Acesso -->
